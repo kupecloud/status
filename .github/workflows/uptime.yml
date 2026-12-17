@@ -44,4 +44,7 @@ jobs:
           command: "update"
         env:
           GH_PAT: ${{ secrets.GH_PAT || github.token }}
-          SECRETS_CONTEXT: ${{ toJson(secrets) }}
+          # No monitored site reads a secret; GH_PAT is passed on its own above.
+          # .upptimerc.yml `secrets:` (LOW-3) is applied here by hand because
+          # template regeneration is disabled.
+          SECRETS_CONTEXT: "{}"

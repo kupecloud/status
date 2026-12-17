@@ -29,6 +29,14 @@ class DeploymentGuards(unittest.TestCase):
         self.assertIn("contents: read", text)
         self.assertNotRegex(text, r"contents:\s*write|GH_PAT|command:\s*[\"']?update-template")
 
+    def test_no_workflow_serialises_all_secrets(self):
+        # .upptimerc.yml `secrets:` (LOW-3) only reaches the workflows through
+        # template regeneration, which is disabled, so the allowlist is applied
+        # by hand: no workflow may hand every secret to a third-party action.
+        for path in sorted((ROOT / ".github/workflows").glob("*.y*ml")):
+            with self.subTest(workflow=path.name):
+                self.assertNotRegex(path.read_text(), r"toJson\(\s*secrets\s*\)")
+
 
 if __name__ == "__main__":
     unittest.main()
