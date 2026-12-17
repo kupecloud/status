@@ -36,6 +36,13 @@ Actions). The workflows already reference it as
 used directly and bypasses the `permissions:` block above; when absent, the
 workflows fall back to the (more limited) default token.
 
+`SECRETS_CONTEXT` is pinned to `"{}"` in `uptime.yml`, `response-time.yml` and
+`setup.yml`: no monitored site reads a secret, upptime falls back to the step's
+own `GH_PAT` env, and the `.upptimerc.yml` `secrets:` allowlist (LOW-3) never
+reaches the workflows because template regeneration is disabled, so it is
+applied by hand instead of handing `toJson(secrets)` to the third-party action
+(`tests/test_deployment_guards.py` enforces it).
+
 ## After adding the PAT
 
 1. Manually run **Setup CI** (`workflow_dispatch` on `setup.yml`) to backfill the
