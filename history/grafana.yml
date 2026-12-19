@@ -1,7 +1,7 @@
 url: https://grafana.kupe.cloud/api/health
 status: up
 code: 200
-responseTime: 405
-lastUpdated: 2026-12-18T02:00:15.661Z
+responseTime: 317
+lastUpdated: 2026-12-19T01:57:32.674Z
 startTime: 2026-09-10T18:41:56.713Z
 generator: Upptime <https://github.com/upptime/upptime>
