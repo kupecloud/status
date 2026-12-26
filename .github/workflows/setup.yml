@@ -35,7 +35,7 @@ jobs:
           ref: ${{ github.head_ref }}
           token: ${{ secrets.GH_PAT || github.token }}
       - name: Update response time
-        uses: upptime/uptime-monitor@84b1dd9346adc6e6a02bdddf0e3bfc7274013ece # v1.43.7
+        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
         with:
           command: "response-time"
         env:
@@ -45,7 +45,7 @@ jobs:
           # template regeneration is disabled.
           SECRETS_CONTEXT: "{}"
       - name: Update summary in README
-        uses: upptime/uptime-monitor@84b1dd9346adc6e6a02bdddf0e3bfc7274013ece # v1.43.7
+        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
         with:
           command: "readme"
         env:
@@ -56,7 +56,7 @@ jobs:
           workflow: Graphs CI
           token: ${{ secrets.GH_PAT || github.token }}
       - name: Generate site
-        uses: upptime/uptime-monitor@84b1dd9346adc6e6a02bdddf0e3bfc7274013ece # v1.43.7
+        uses: upptime/uptime-monitor@74f0683383384927e064d76a5f21f340d6af36fc # v1.46.5
         with:
           command: "site"
         env:
