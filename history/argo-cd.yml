@@ -1,7 +1,7 @@
 url: https://argocd.kupe.cloud/healthz
 status: up
 code: 200
-responseTime: 498
-lastUpdated: 2027-01-01T03:39:16.573Z
+responseTime: 478
+lastUpdated: 2027-01-02T03:14:07.289Z
 startTime: 2026-09-10T18:41:57.616Z
 generator: Upptime <https://github.com/upptime/upptime>
